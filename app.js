@@ -1,6 +1,6 @@
 import { DualAIEngine } from "./core/webllm-engine.js";
 
-const YOUTUBE_URL = "https://youtube.com";
+const YOUTUBE_URL = "https://www.youtube.com/@ALRATV";
 const aiEngine = new DualAIEngine();
 let activeAgent = {
   id: "alra",
