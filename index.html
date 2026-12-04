@@ -1,503 +1,149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALRA Global AI & Autonomous Enterprise Super-App</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#7c3aed" />
-  <style>
-    :root {
-      --primary: #7c3aed;
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --safe: #10b981;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 72px;
-    }
-    header {
-      background: linear-gradient(135deg, #5b21b6, #7c3aed);
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .container {
-      max-width: 1040px;
-      margin: auto;
-      padding: 16px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-      border: 1px solid #334155;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .btn-card {
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid #475569;
-      padding: 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.2s;
-    }
-    .btn-card:hover { border-color: #a855f7; }
-    .btn-card.active {
-      border-color: #a855f7;
-      background: #2e1065;
-    }
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: bold;
-      margin-bottom: 4px;
-    }
-    input, select, button {
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: white;
-      font-size: 14px;
-    }
-    button.primary {
-      background: var(--primary);
-      border: none;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.meet-btn {
-      background: #059669;
-      border: none;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.voice-btn {
-      background: #1d4ed8;
-      border: none;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .chat-box {
-      height: 280px;
-      overflow-y: auto;
-      background: #020617;
-      padding: 14px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      border: 1px solid #1e293b;
-    }
-    /* Zoom / Google Meet Style AI Boardroom */
-    .meet-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .participant-tile {
-      background: #020617;
-      border: 2px solid #334155;
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-      transition: 0.3s;
-    }
-    .participant-tile.speaking {
-      border-color: #10b981;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
-    }
-    .avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #7c3aed;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-    #privacyModal {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.96);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 20px;
-    }
-    .ad-banner {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 54px;
-      background: #111827;
-      border-top: 1px solid #374151;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      color: #9ca3af;
-      z-index: 50;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="description" content="ALRA Global AI — a local-first multi-agent workspace.">
+  <title>ALRA Global AI Super-App</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-
-  <!-- 1. MANDATORY OPT-IN 256-BIT AES PRIVACY SHIELD -->
-  <div id="privacyModal">
-    <div class="card" style="max-width: 480px; text-align: center;">
-      <h2>🛡️ ALRA 256-Bit AES Privacy Shield</h2>
-      <p style="line-height: 1.5; color: #cbd5e1;">
-        100% Local-First & Offline Capable. Zero External Cloud Database. All spiritual chats, custom agents, and enterprise workflows stay encrypted strictly on your device.
-      </p>
-      <button class="primary" onclick="activatePrivacyShield()">Activate 256-Bit Shield & Enter App</button>
-    </div>
+  <div id="privacyModal" class="modal">
+    <section class="card modal-card">
+      <div class="shield-icon">🛡️</div>
+      <h2>ALRA Local Privacy Setup</h2>
+      <p>This app can encrypt locally saved chats and custom agents using AES-GCM in this browser. Your encryption key stays in this browser profile. This is not end-to-end encryption, and it does not protect against malware, browser extensions, or someone using your unlocked device.</p>
+      <button class="primary" id="activateShieldBtn">Enable local encryption & enter</button>
+      <button class="secondary" id="continueSessionBtn">Continue without saving encrypted data</button>
+      <small id="privacyStatus" role="status"></small>
+    </section>
   </div>
 
-  <!-- 2. CLEAN PUBLIC HEADER (NO ADMIN LINKS EXPOSED) -->
-  <header>
+  <header class="topbar">
     <div>
-      <strong style="font-size: 18px;">ALRA Global AI Super-App</strong>
-      <div style="font-size: 12px; opacity: 0.9;">Universal Divine Love & Autonomous Enterprise Workforce</div>
+      <strong class="brand">ALRA Global AI Super-App</strong>
+      <div class="tagline">Universal Divine Love • AI Workspace • Human-led decisions</div>
     </div>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
-         style="background:#dc2626; color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:bold;">
-        ▶ ALRA TV YouTube
-      </a>
-      <select id="langSelect" aria-label="Select Language">
+    <div class="top-actions">
+      <a class="youtube-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">▶ ALRA TV YouTube</a>
+      <label class="sr-only" for="langSelect">Language</label>
+      <select id="langSelect">
         <option value="en-IN">English (India)</option>
-        <option value="hi-IN">हिन्दी (Hindi)</option>
-        <option value="ur-PK">اردو (Urdu)</option>
-        <option value="mr-IN">मराठी (Marathi)</option>
-        <option value="bn-IN">বাংলা (Bengali)</option>
-        <option value="ta-IN">தமிழ் (Tamil)</option>
-        <option value="te-IN">తెలుగు (Telugu)</option>
-        <option value="gu-IN">ગુજરાતી (Gujarati)</option>
-        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
-        <option value="ml-IN">മലയാളം (Malayalam)</option>
-        <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
-        <option value="ar-SA">العربية (Arabic)</option>
-        <option value="es-ES">Español (Spanish)</option>
-        <option value="fr-FR">Français (French)</option>
-        <option value="ru-RU">Русский (Russian)</option>
-        <option value="ja-JP">日本語 (Japanese)</option>
+        <option value="hi-IN">हिन्दी</option>
+        <option value="ur-PK">اردو</option>
+        <option value="mr-IN">मराठी</option>
+        <option value="bn-IN">বাংলা</option>
+        <option value="ta-IN">தமிழ்</option>
+        <option value="te-IN">తెలుగు</option>
+        <option value="gu-IN">ગુજરાતી</option>
+        <option value="kn-IN">ಕನ್ನಡ</option>
+        <option value="ml-IN">മലയാളം</option>
+        <option value="pa-IN">ਪੰਜਾਬੀ</option>
+        <option value="ar-SA">العربية</option>
+        <option value="es-ES">Español</option>
+        <option value="fr-FR">Français</option>
+        <option value="ru-RU">Русский</option>
+        <option value="ja-JP">日本語</option>
       </select>
     </div>
   </header>
 
-  <div class="container">
-
-    <!-- 3. DUAL AI ENGINE BAR (100% OFFLINE WEBGPU + ONLINE HYBRID) -->
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-      <div>
-        <button class="primary" id="downloadOfflineBtn" onclick="loadOfflineBrain()">📥 Download Offline AI Brain (Qwen 1.5B)</button>
-        <span id="engineStatus" style="font-size:12px; margin-left:8px; color:#94a3b8;">Ready (Offline/Online Hybrid)</span>
+  <main class="container">
+    <section class="card engine-bar">
+      <div class="engine-left">
+        <button class="primary" id="downloadOfflineBtn">📥 Load Offline AI (WebGPU)</button>
+        <span id="engineStatus" class="muted" role="status">Online engine ready • Offline model not loaded</span>
       </div>
-      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-        <input type="password" id="onlineApiKey" placeholder="Optional Free Groq API Key (gsk_...)" />
-        <span class="badge" style="background:#10b981; color:#000;">🔒 Financial Lock: ON</span>
+      <div class="engine-right">
+        <label class="sr-only" for="onlineApiKey">Groq API key</label>
+        <input type="password" id="onlineApiKey" autocomplete="off" placeholder="Optional Groq API key (gsk_...)">
+        <button class="secondary" id="saveKeyBtn">Use key</button>
+        <span class="lock-badge">🔒 Human approval required</span>
       </div>
-    </div>
+      <p class="hint">The API key is kept in this tab's memory only. Do not publish it in source code or commit it to GitHub.</p>
+    </section>
 
-    <!-- 4. ZOOM / GOOGLE MEET STYLE LIVE AI BOARDROOM -->
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <section class="card">
+      <div class="section-heading">
         <div>
-          <strong>🎥 AI Boardroom Meeting (Live Agent Standup)</strong>
-          <div style="font-size:12px; color:#94a3b8;">Owner can hold a live meeting where all agents report updates in human voice</div>
+          <h2>🎥 AI Boardroom</h2>
+          <p class="muted">A scripted stand-up demonstration. These are not live autonomous agents.</p>
         </div>
-        <button class="meet-btn" onclick="startBoardroomMeeting()">📞 Start Live Agents Meeting</button>
+        <button class="success" id="startMeetingBtn">📞 Start demo meeting</button>
       </div>
-      <div class="meet-grid" id="meetGrid">
-        <div class="participant-tile" id="tile-alra">
-          <div class="avatar">🕊️</div>
-          <div><strong>ALRA Spiritual Guide</strong></div>
-          <small style="color:#a855f7;">Priority #1 • Always Active</small>
-        </div>
-        <div class="participant-tile" id="tile-security">
-          <div class="avatar">🛡️</div>
-          <div><strong>Cyber Security Lead</strong></div>
-          <small style="color:#94a3b8;">4 Defense Agents Ready</small>
-        </div>
-        <div class="participant-tile" id="tile-devops">
-          <div class="avatar">⚙️</div>
-          <div><strong>DevOps & GitHub Lead</strong></div>
-          <small style="color:#94a3b8;">24/7 Monitor Ready</small>
-        </div>
-        <div class="participant-tile" id="tile-exec">
-          <div class="avatar">📊</div>
-          <div><strong>CEO / CTO Advisor</strong></div>
-          <small style="color:#94a3b8;">Zero Financial Access</small>
-        </div>
+      <div class="meet-grid">
+        <article class="participant-tile" id="tile-alra"><div class="avatar">🕊️</div><strong>ALRA Spiritual Guide</strong><small>Spiritual learning & outreach</small></article>
+        <article class="participant-tile" id="tile-security"><div class="avatar">🛡️</div><strong>Cyber Security Lead</strong><small>Security guidance</small></article>
+        <article class="participant-tile" id="tile-devops"><div class="avatar">⚙️</div><strong>DevOps & Developer Lead</strong><small>Development guidance</small></article>
+        <article class="participant-tile" id="tile-exec"><div class="avatar">📊</div><strong>CEO / CTO Advisor</strong><small>Strategy & planning</small></article>
       </div>
-    </div>
+      <div id="meetingStatus" class="hint" aria-live="polite"></div>
+    </section>
 
-    <!-- 5. UNIVERSAL "ANY-TASK" AGENT STUDIO + MODULAR TEAMS -->
-    <div class="card">
-      <strong>✨ Universal Any-Task Agent Studio (Create Any Agent or Pick One Team)</strong>
-      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-        <input type="text" id="newAgentName" placeholder="Agent Name (e.g., Tax CA, Doctor, Coding Architect)" style="flex:1; min-width:180px;" />
-        <input type="text" id="newAgentRole" placeholder="Task / Expertise (e.g., Audit GST & Indian laws)" style="flex:2; min-width:220px;" />
-        <button class="primary" onclick="createUniversalAgent()">+ Create Agent</button>
-      </div>
-
+    <section class="card">
+      <h2>✨ Universal Agent Studio</h2>
+      <p class="muted">Choose a built-in assistant or create a custom prompt-based agent.</p>
       <div class="grid" id="teamGrid">
-        <button class="btn-card active" id="btn-alra" onclick="selectAgent('alra', 'ALRA Spiritual Guide', 'Spread Divine Love, spiritual awakening of the heart, peace, and humanity as taught by Sarkar Gohar Shahi and ALRA TV (https://youtube.com).')">
-          <span class="badge" style="background:#f59e0b; color:#000;">DEFAULT TOP PRIORITY</span><br/>
-          <strong>ALRA Spiritual Guide</strong><br/>
-          <small>Divine Love & ALRA TV</small>
-        </button>
-        <button class="btn-card" id="btn-security" onclick="selectAgent('security', 'Cyber Security Team', 'Act as 4 expert cybersecurity engineers: AI Security Specialist, Threat Hunter, AI Red Teamer, and GitHub Penetration Tester.')">
-          MODULAR PACK
-Only Cyber Security Team
-AI Guard, Threat, Red-Team, Pentest
+        <button class="btn-card active" data-agent="alra"><span class="badge priority">DEFAULT PRIORITY</span><strong>🕊️ ALRA Spiritual Guide</strong><small>Divine love, peace and spiritual learning</small></button>
+        <button class="btn-card" data-agent="security"><strong>🛡️ Cyber Security Team</strong><small>Defensive security, threat modelling and safe testing</small></button>
+        <button class="btn-card" data-agent="devops"><strong>⚙️ DevOps & Developer Team</strong><small>Git, CI/CD, cloud and software engineering</small></button>
+        <button class="btn-card" data-agent="executive"><strong>📊 CEO / CTO Advisor</strong><small>Business strategy and operations</small></button>
+      </div>
+      <div class="create-agent">
+        <input id="newAgentName" type="text" maxlength="50" placeholder="Agent name (e.g. Tax Research Assistant)">
+        <input id="newAgentRole" type="text" maxlength="500" placeholder="Task / expertise (e.g. Explain GST compliance in India)">
+        <button class="primary" id="createAgentBtn">+ Create agent</button>
+      </div>
+      <div id="customAgentList" class="grid"></div>
+    </section>
 
+    <section class="card" id="enterprisePanel">
+      <div class="section-heading">
+        <div>
+          <h2>⚙️ Workspace Monitor & Repository Notes</h2>
+          <p class="muted">This monitor runs only while this page remains open. It does not connect to GitHub or run 24/7.</p>
+        </div>
+        <button class="secondary" id="workerBtn">▶ Start session monitor</button>
+      </div>
+      <div class="repo-row">
+        <input id="githubRepo" type="url" placeholder="Optional repository URL (for your notes only)">
+        <span id="workerStatus" class="muted">Monitor stopped</span>
+      </div>
+    </section>
 
-MODULAR PACK
-DevOps & Developer Team
-GitHub Repo & 24/7 Ops
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <h2>💬 AI Assistant Chat</h2>
+          <p class="muted">Selected agent: <strong id="activeAgentName">ALRA Spiritual Guide</strong></p>
+        </div>
+        <button class="secondary" id="clearChatBtn">Clear chat</button>
+      </div>
+      <div class="chat-box" id="chatBox" aria-live="polite">
+        <div class="message assistant"><strong>ALRA Spiritual Guide</strong><p>Peace and Divine Love be upon you. Welcome to ALRA Global AI. Choose an assistant and ask a question.</p></div>
+      </div>
+      <div id="approvalAlert" class="approval-alert" role="alert" hidden>
+        <strong>🛑 Sensitive action detected</strong>
+        <p>This app does not execute payments, financial transactions, account changes, deletion, or infrastructure actions. No action has been performed. Continue only with safe informational guidance.</p>
+        <button class="secondary" id="dismissAlertBtn">Dismiss</button>
+      </div>
+      <div class="composer">
+        <button class="secondary" id="voiceBtn" title="Voice input">🎤 Speak</button>
+        <textarea id="userInput" rows="2" placeholder="Write your message..." aria-label="Message"></textarea>
+        <button class="primary" id="sendBtn">Send</button>
+      </div>
+      <div class="hint">Voice recognition depends on browser support and may send audio to the browser's speech service. Avoid entering passwords, payment details or sensitive personal data.</div>
+    </section>
 
+    <section class="card">
+      <h2>📢 Local Business & Ad Space</h2>
+      <p class="muted">Reserved placement for future, clearly labelled advertisements. No ad network is connected in this starter project.</p>
+    </section>
+  </main>
 
-MODULAR PACK
-CEO / CTO Executive Suite
-Strategy & Operations
-
-
-⚙️ 24/7 Autonomous Background Worker & GitHub Repo Connector
-
-
-▶️ Start 24/7 Background Monitor
-
-🎤 Speak
-
-Send
-
-📢 Local Business & Google AdSense Banner Slot (Offline Cached • 100% Free Forever for Users)
-import { DualAIEngine } from './core/webllm-engine.js';
-const aiEngine = new DualAIEngine();
-const ALRA_YOUTUBE_URL = 'youtube.com';
-let activeAgent = {
-id: 'alra',
-name: 'ALRA Spiritual Guide',
-prompt: You are ALRA Spiritual Guide, the top-priority default guide. Spread the universal message of Divine Love, spiritual awakening of the heart, peace, and humanity as taught by Sarkar Gohar Shahi and ALRA TV across the globe without language or internet barriers. Always invite users to watch official teachings at ${ALRA_YOUTUBE_URL}.
-};
-let workerInterval = null;
-// Hardcoded restricted financial & destructive keywords
-const restrictedWords = [
-'pay', 'payment', 'transfer', 'bank', 'upi', 'money', 'credit card',
-'debit card', 'buy', 'purchase', 'billing', 'send funds', 'crypto',
-'delete server', 'drop database', 'terminate server', 'delete repo'
-];
-// Load any previously saved local custom agents on startup
-window.addEventListener('DOMContentLoaded', () => {
-const savedAgents = JSON.parse(localStorage.getItem('alra_custom_agents') || '[]');
-savedAgents.forEach(agent => renderAgentCard(agent.id, agent.name, agent.role, agent.prompt, true));
-});
-// 1. Activate 256-Bit AES Privacy Shield
-window.activatePrivacyShield = async function() {
-await window.crypto.subtle.generateKey(
-{ name: "AES-GCM", length: 256 },
-true,
-["encrypt", "decrypt"]
-);
-localStorage.setItem('alra_shield_active', 'true');
-document.getElementById('privacyModal').style.display = 'none';
-const welcome = Peace and Divine Love be upon you. 256-Bit AES Encryption is active locally on your device. I am your <strong>ALRA Spiritual Guide</strong>—here to spread the universal message of spiritual awakening of the heart, peace, and humanity.<br/><br/>📺 <strong>Official Channel:</strong> <a href="${ALRA_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" style="color:#c084fc; font-weight:bold;">Watch ALRA TV on YouTube (${ALRA_YOUTUBE_URL})</a>;
-appendHTML('ALRA Spiritual Guide', welcome);
-speakText('Peace and Divine Love be upon you. Welcome to ALRA Global AI. Watch official teachings on ALRA TV YouTube channel.');
-};
-// 2. Download 100% Offline AI Brain (WebLLM Qwen 1.5B)
-window.loadOfflineBrain = async function() {
-const status = document.getElementById('engineStatus');
-const btn = document.getElementById('downloadOfflineBtn');
-btn.disabled = true;
-status.innerText = 'Downloading Qwen2.5-1.5B (100% Offline WebGPU Engine)...';
-try {
-await aiEngine.initOfflineModel((progress) => {
-status.innerText = progress;
-});
-status.innerText = '✅ 100% Offline WebLLM Ready!';
-} catch (err) {
-status.innerText = '⚠️ WebGPU not supported on this device; use Online Free Groq Key.';
-btn.disabled = false;
-}
-};
-// 3. Switch Between ALRA Guide, Modular Teams, or Custom Agents
-window.selectAgent = function(id, name, prompt) {
-activeAgent = { id, name, prompt };
-document.querySelectorAll('.btn-card').forEach(b => b.classList.remove('active'));
-const btn = document.getElementById('btn-' + id);
-if (btn) btn.classList.add('active');
-// Show 24/7 Worker & GitHub panel for enterprise/custom agents
-document.getElementById('enterprisePanel').style.display = (id === 'alra') ? 'none' : 'block';
-appendHTML('System', Active Agent switched to: <strong>${name}</strong>);
-};
-// 4. Universal Any-Task Agent Creator (Stored 100% Locally)
-window.createUniversalAgent = function() {
-const name = document.getElementById('newAgentName').value.trim();
-const role = document.getElementById('newAgentRole').value.trim();
-if (!name || !role) return alert('Please enter both Agent Name and Task/Expertise.');
-const id = 'custom_' + Date.now();
-const masterPrompt = You are ${name}, a world-class specialist in: ${role}. Provide accurate, practical, expert-level guidance. Strictly refuse any unauthorized financial transactions or destructive actions without explicit human owner approval.;
-const savedAgents = JSON.parse(localStorage.getItem('alra_custom_agents') || '[]');
-savedAgents.push({ id, name, role, prompt: masterPrompt });
-localStorage.setItem('alra_custom_agents', JSON.stringify(savedAgents));
-renderAgentCard(id, name, role, masterPrompt, true);
-document.getElementById('newAgentName').value = '';
-document.getElementById('newAgentRole').value = '';
-selectAgent(id, name, masterPrompt);
-};
-function renderAgentCard(id, name, role, prompt, isCustom) {
-const grid = document.getElementById('teamGrid');
-const btn = document.createElement('button');
-btn.className = 'btn-card';
-btn.id = 'btn-' + id;
-btn.innerHTML = ${isCustom ? '<span class="badge" style="background:#a855f7; color:#fff;">CUSTOM AGENT</span><br/>' : ''}<strong>${escapeHTML(name)}</strong><br/><small>${escapeHTML(role)}</small>;
-btn.onclick = () => selectAgent(id, name, prompt);
-grid.appendChild(btn);
-}
-// 5. Handle User Prompt + Hardcoded Financial & Destructive Action Lock
-window.handleSend = async function() {
-const input = document.getElementById('userInput');
-const text = input.value.trim();
-if (!text) return;
-input.value = '';
-appendHTML('You', escapeHTML(text));
-// HARDCODED FINANCIAL & CRITICAL DECISION LOCK
-const lower = text.toLowerCase();
-if (restrictedWords.some(w => lower.includes(w))) {
-const alertBox = document.getElementById('approvalAlert');
-alertBox.style.display = 'block';
-alertBox.innerHTML = <strong>🛑 FINANCIAL / CRITICAL DECISION BLOCKED:</strong> AI agents are permanently locked from executing financial transactions or destructive actions autonomously.<br/><br/> <button onclick="document.getElementById('approvalAlert').style.display='none'; appendHTML('Owner', 'Action manually approved by human owner.');" style="background:#10b981;color:#000;font-weight:bold;cursor:pointer;">Human Approve</button> <button onclick="document.getElementById('approvalAlert').style.display='none'; appendHTML('Security Lock', 'Action rejected and blocked.');" style="background:#ef4444;cursor:pointer;">Reject</button>;
-speakText('Security alert. Financial or critical action blocked. Human approval required.');
-return;
-}
-const apiKey = document.getElementById('onlineApiKey').value;
-appendHTML(activeAgent.name, 'Thinking...');
-const reply = await aiEngine.generateResponse(activeAgent.prompt, text, apiKey);
-// Remove "Thinking..." line
-const chatBox = document.getElementById('chatBox');
-if (chatBox.lastChild) chatBox.removeChild(chatBox.lastChild);
-const safeReply = escapeHTML(reply).replace(/\n/g, '');
-const finalOutput = activeAgent.id === 'alra'
-? ${safeReply}<br/><br/>📺 <strong>ALRA TV Official YouTube:</strong> <a href="${ALRA_YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" style="color:#c084fc;">${ALRA_YOUTUBE_URL}</a>
-: safeReply;
-appendHTML(activeAgent.name, finalOutput);
-speakText(reply);
-};
-// 6. Zoom / Google Meet Style Live AI Boardroom Standup
-window.startBoardroomMeeting = function() {
-const updates = [
-{
-tile: 'tile-alra',
-name: 'ALRA Spiritual Guide',
-msg: 'Peace be upon you. Our spiritual outreach is active in 16 languages, with ALRA TV YouTube linked directly for all visitors.'
-},
-{
-tile: 'tile-security',
-name: 'Cyber Security Lead',
-msg: 'All 4 security agents are active. 256-bit AES local encryption and financial hard-locks are 100% intact with zero unauthorized access.'
-},
-{
-tile: 'tile-devops',
-name: 'DevOps & GitHub Lead',
-msg: 'Sequential background execution is healthy. Repositories and services are monitored with zero thermal spikes.'
-},
-{
-tile: 'tile-exec',
-name: 'CEO / CTO Advisor',
-msg: 'All teams are operating smoothly 24/7. Awaiting your human approval only for financial decisions.'
-}
-];
-appendHTML('🎥 Boardroom Meeting', 'Live Standup Meeting Started...');
-let delay = 0;
-updates.forEach((item) => {
-setTimeout(() => {
-document.querySelectorAll('.participant-tile').forEach(t => t.classList.remove('speaking'));
-document.getElementById(item.tile).classList.add('speaking');
-appendHTML(🎙️ ${item.name}, item.msg);
-speakText(${item.name} reporting: ${item.msg});
-}, delay);
-delay += 6500;
-});
-setTimeout(() => {
-document.querySelectorAll('.participant-tile').forEach(t => t.classList.remove('speaking'));
-appendHTML('🎥 Boardroom Meeting', 'Standup Meeting Complete. Agents have resumed 24/7 background work.');
-}, delay);
-};
-// 7. 24/7 Sequential Background Monitor (Thermal-Safe)
-window.toggle247Worker = function() {
-const btn = document.getElementById('workerBtn');
-if (workerInterval) {
-clearInterval(workerInterval);
-workerInterval = null;
-btn.innerText = '▶️ Start 24/7 Background Monitor';
-appendHTML('24/7 Worker', 'Background continuous monitor paused.');
-} else {
-btn.innerText = '⏸️ Running 24/7 (Click to Pause)';
-appendHTML('24/7 Worker', 'Sequential 24/7 background monitor started (thermal-safe mode active).');
-workerInterval = setInterval(() => {
-const repo = document.getElementById('githubRepo').value.trim() || 'Local Workspace';
-appendHTML('24/7 Sentinel', Heartbeat check complete on [${escapeHTML(repo)}]. Security guardrails & financial lock active.);
-}, 30000);
-}
-};
-// 8. Voice-First Accessibility (Speech-to-Text & Text-to-Speech)
-window.startVoiceInput = function() {
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!SpeechRecognition) return alert('Voice input is not supported in this browser.');
-const recog = new SpeechRecognition();
-recog.lang = document.getElementById('langSelect').value;
-recog.onresult = (e) => {
-document.getElementById('userInput').value = e.results[0][0].transcript;
-handleSend();
-};
-recog.start();
-};
-function speakText(text) {
-if (!window.speechSynthesis) return;
-window.speechSynthesis.cancel();
-const utter = new SpeechSynthesisUtterance(text);
-utter.lang = document.getElementById('langSelect').value;
-window.speechSynthesis.speak(utter);
-}
-function appendHTML(sender, html) {
-const box = document.getElementById('chatBox');
-box.innerHTML += <div style="margin-bottom:10px; line-height:1.5;"><strong>${sender}:</strong> ${html}</div>;
-box.scrollTop = box.scrollHeight;
-}
-function escapeHTML(str) {
-return str.replace(/[&<>"']/g, (m) => ({
-'&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-}[m]));
-}
-if ('serviceWorker' in navigator) {
-navigator.serviceWorker.register('sw.js').catch(() => {});
-}
-
-
+  <footer class="footer">ALRA Global AI • Human-led, privacy-conscious workspace</footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

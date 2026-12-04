@@ -1,18 +1,10 @@
 {
-  "name": "ALRA Global AI & Autonomous Workforce",
+  "name": "ALRA Global AI Super-App",
   "short_name": "ALRA AI",
-  "description": "Universal Divine Love Spiritual Guide & 24/7 Autonomous Enterprise AI Workforce",
-  "start_url": "/index.html",
+  "description": "Local-first multi-agent AI workspace",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#7c3aed",
-  "orientation": "portrait-primary",
-  "icons": [
-    {
-      "src": "https://flaticon.com",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+  "icons": []
 }
